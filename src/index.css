@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@font-face {
+  font-family: 'Saira Semi Condensed';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/saira-semi-condensed-400.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Saira Semi Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/saira-semi-condensed-500.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Saira Semi Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/saira-semi-condensed-600.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Saira Semi Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/saira-semi-condensed-700.ttf') format('truetype');
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Saira Semi Condensed', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: oklch(0.986 0.006 250.25);
+  --foreground: oklch(0.205 0.021 264.32);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.205 0.021 264.32);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.205 0.021 264.32);
+  --primary: oklch(0.52 0.18 262.89);
+  --primary-foreground: oklch(0.985 0.004 247.96);
+  --secondary: oklch(0.96 0.01 250.52);
+  --secondary-foreground: oklch(0.28 0.02 264.32);
+  --muted: oklch(0.958 0.007 264.31);
+  --muted-foreground: oklch(0.482 0.028 263.49);
+  --accent: oklch(0.95 0.02 250.65);
+  --accent-foreground: oklch(0.28 0.02 264.32);
+  --destructive: oklch(0.63 0.22 25.4);
+  --destructive-foreground: oklch(0.985 0.004 247.96);
+  --border: oklch(0.91 0.01 254.48);
+  --input: oklch(0.91 0.01 254.48);
+  --ring: oklch(0.52 0.18 262.89);
+  --radius: 0.9rem;
+}
+
+.dark {
+  --background: oklch(0.14 0.02 264.18);
+  --foreground: oklch(0.98 0.004 247.96);
+  --card: oklch(0.18 0.02 264.09);
+  --card-foreground: oklch(0.98 0.004 247.96);
+  --popover: oklch(0.18 0.02 264.09);
+  --popover-foreground: oklch(0.98 0.004 247.96);
+  --primary: oklch(0.68 0.17 262.89);
+  --primary-foreground: oklch(0.14 0.02 264.18);
+  --secondary: oklch(0.24 0.03 264.09);
+  --secondary-foreground: oklch(0.98 0.004 247.96);
+  --muted: oklch(0.22 0.03 264.09);
+  --muted-foreground: oklch(0.73 0.03 263.63);
+  --accent: oklch(0.24 0.03 264.09);
+  --accent-foreground: oklch(0.98 0.004 247.96);
+  --destructive: oklch(0.58 0.24 25.4);
+  --destructive-foreground: oklch(0.98 0.004 247.96);
+  --border: oklch(0.26 0.03 264.09);
+  --input: oklch(0.26 0.03 264.09);
+  --ring: oklch(0.68 0.17 262.89);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at top left, rgb(99 102 241 / 0.16), transparent 34%),
+      radial-gradient(circle at top right, rgb(14 165 233 / 0.14), transparent 28%),
+      linear-gradient(180deg, rgb(255 255 255 / 0.8), rgb(248 250 252 / 0.95));
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at top left, rgb(99 102 241 / 0.22), transparent 32%),
+      radial-gradient(circle at top right, rgb(14 165 233 / 0.18), transparent 28%),
+      linear-gradient(180deg, rgb(2 6 23 / 0.95), rgb(15 23 42 / 0.98));
+  }
+}
