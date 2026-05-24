@@ -1,51 +1,100 @@
-import * as React from 'react';
+import React from 'react';
 
-import { Slot } from '@radix-ui/react-slot';
-import { cva, type VariantProps } from 'class-variance-authority';
+// ─── Types ────────────────────────────────────────────────────────────────────
 
-import { cn } from '@/lib/utils';
+export type BtnVariant =
+  | 'primary'     // indigo filled  →  + Add, + New …
+  | 'neutral'     // white + gray border  →  Edit, View …
+  | 'danger'      // red filled  →  Delete
+  | 'warning'     // amber filled  →  Active / toggle
+  | 'success'     // green filled  →  Verify Selected, Create with XLSX
+  | 'amber'       // orange filled  →  Reupload Image
+  | 'purple'      // purple filled  →  Download Images/Word/Excel/PDF
+  | 'blue'        // blue filled  →  Upload XLSX, Add (idcard)
+  | 'gray'        // light gray  →  View (idcard)
+  | 'green'       // green  →  Approve, Verify
+  | 'red'         // red  →  Unverify, Disapprove
+  | 'dangerZone'
+  | 'outline' // dark red  →  Delete Permanent
 
-const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        default:
-          'bg-primary text-primary-foreground shadow-sm shadow-primary/10 hover:-translate-y-0.5 hover:bg-primary/90',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        outline: 'border border-border bg-transparent hover:bg-accent hover:text-accent-foreground',
-        ghost: 'bg-transparent hover:bg-accent hover:text-accent-foreground',
-        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-      },
-      size: {
-        default: 'h-11 px-5 py-2.5',
-        sm: 'h-9 rounded-lg px-3.5',
-        lg: 'h-12 rounded-xl px-6 text-base',
-        icon: 'h-11 w-11',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
-    },
-  }
-);
+export type BtnSize = 'sm' | 'md' | 'lg';
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
+export interface BtnProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: BtnVariant;
+  size?: BtnSize;
+  icon?: React.ReactNode;
+  children?: React.ReactNode;
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button';
+// ─── Variant & size maps ──────────────────────────────────────────────────────
 
-    return (
-      <Comp ref={ref} className={cn(buttonVariants({ variant, size, className }))} {...props} />
-    );
-  }
+const variantCls: Record<BtnVariant, string> = {
+  primary:    'bg-[#4361d8] hover:bg-[#3451c7] text-white border border-[#3451c7]',
+  neutral:    'bg-white hover:bg-gray-50 text-gray-700 border border-gray-300',
+  danger:     'bg-red-600 hover:bg-red-700 text-white border border-red-700',
+  warning:    'bg-amber-500 hover:bg-amber-600 text-white border border-amber-600',
+  success:    'bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-700',
+  amber:      'bg-amber-500 hover:bg-amber-600 text-white border border-amber-600',
+  purple:     'bg-[#9333ea] hover:bg-[#7e22ce] text-white border border-[#7e22ce]',
+  blue:       'bg-[#4361d8] hover:bg-[#3451c7] text-white border border-[#3451c7]',
+  gray:       'bg-white hover:bg-gray-50 text-gray-600 border border-gray-300',
+  green:      'bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-700',
+  red:        'bg-red-500 hover:bg-red-600 text-white border border-red-600',
+  dangerZone: 'bg-red-700 hover:bg-red-800 text-white border border-red-800',
+  outline:    'border border-gray-300 bg-white text-gray-700',
+};
+
+const sizeCls: Record<BtnSize, string> = {
+  sm: 'h-[26px] px-2 text-[10px] gap-[5px]',
+  md: 'h-[30px] px-[9px] text-[11px] gap-[6px]',
+  lg: 'h-[34px] px-3 text-xs gap-[7px]',
+};
+
+// ─── Btn ──────────────────────────────────────────────────────────────────────
+
+export const Btn: React.FC<BtnProps> = ({
+  variant = 'neutral',
+  size = 'md',
+  icon,
+  children,
+  disabled,
+  className = '',
+  ...rest
+}) => (
+  <button
+    {...rest}
+    disabled={disabled}
+    className={[
+      'inline-flex items-center justify-center rounded font-semibold',
+      'transition-colors duration-100 select-none whitespace-nowrap',
+      sizeCls[size],
+      variantCls[variant],
+      disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer',
+      className,
+    ].join(' ')}
+  >
+    {icon && <span className="flex items-center shrink-0 leading-none">{icon}</span>}
+    {children !== undefined && children !== null && (
+      <span className="leading-none">{children}</span>
+    )}
+  </button>
 );
 
-Button.displayName = 'Button';
+// ─── BtnGroup ─────────────────────────────────────────────────────────────────
 
-export { Button, buttonVariants };
+export const BtnGroup: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className = '' }) => (
+  <div className={`flex items-center gap-[3px] ${className}`}>{children}</div>
+);
+
+// ─── BtnSeparator ─────────────────────────────────────────────────────────────
+
+export const BtnSeparator: React.FC = () => (
+  <div
+    className="w-px self-stretch bg-gray-200 mx-1 shrink-0"
+    style={{ minHeight: 20 }}
+    aria-hidden="true"
+  />
+);
